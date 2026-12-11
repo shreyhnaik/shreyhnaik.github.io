@@ -57,7 +57,7 @@ export default {
       label: "I like",
       secondsPerWord: 2.4,
       startAfter: 1.2,
-      words: ["Mutter paneer", "winter", "Don Toliver", { text: "You", heart: true }],
+      words: ["Matar paneer", "winter", "Don Toliver", "Bollywood"],
     },
   },
 
