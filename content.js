@@ -31,7 +31,7 @@ export default {
         code: "en",
         small: "my name is", smallImage: "en-small.svg",
         big: "Shrey", bigImage: "en-big.svg",
-        photo: "london", place: "london", focus: "70% 50%",
+        photo: "london", place: "london", focus: "45% 50%",
       },
       {
         code: "de",
