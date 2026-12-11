@@ -1,0 +1,54 @@
+/* Contact block: logo buttons, then the email address (js/contact.js). */
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.contact__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.7);
+  transition: translate 0.25s var(--ease-out), box-shadow 0.25s ease, rotate 0.25s var(--ease-out);
+}
+.contact__icon:hover {
+  translate: 0 -4px;
+  rotate: -4deg;
+  box-shadow: 0 16px 28px -12px rgba(0, 0, 0, 0.8);
+}
+.contact__icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.contact__icon svg { width: 58%; height: 58%; }
+
+.contact__icon--linkedin { background: var(--linkedin); }
+.contact__icon--linkedin svg { fill: #fff; }
+
+.contact__icon--instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.contact__icon--instagram svg {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.9;
+}
+.contact__icon--instagram .dot { fill: #fff; stroke: none; }
+
+.contact__icon--spotify { background: var(--spotify); }
+.contact__icon--spotify path {
+  fill: none;
+  stroke: #06140b;
+  stroke-linecap: round;
+}
+
+.contact__icon--email { background: var(--white); }
+.contact__icon--email svg {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+

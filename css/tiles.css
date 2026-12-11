@@ -1,0 +1,136 @@
+/* The blocks that take the intro's place when scrolling down (js/tile.js). Each tile gets its accent from data-block. */
+
+[data-block="academic"]    { --accent: var(--accent-academic); }
+[data-block="engineering"] { --accent: var(--accent-engineering); }
+[data-block="ennui"]       { --accent: var(--accent-ennui); }
+[data-block="contact"]     { --accent: var(--accent-contact); }
+
+.tiles {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  align-content: center;
+  max-width: 62rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 3rem var(--edge);
+  font-family: var(--font-sans);
+  scroll-snap-align: start;
+}
+
+.tile {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-height: 14rem;
+  padding: 1.6rem 1.7rem 1.7rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background:
+    radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+    rgba(12, 12, 18, 0.45);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  transition:
+    opacity 0.9s ease,
+    transform 1s var(--ease-out),
+    translate 0.4s var(--ease-out),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  /* rise in one after another, but react to hover at once */
+  transition-delay: calc(var(--i, 0) * 120ms), calc(var(--i, 0) * 120ms), 0s, 0s, 0s;
+}
+
+/* Light that follows the pointer */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(20rem circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.tile--opens { cursor: pointer; }
+.tile:hover {
+  translate: 0 -4px;
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: 0 26px 50px -28px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.tile:hover::before { opacity: 1; }
+
+/* Drawing, drawn in when the tile appears */
+.tile__drawing {
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--accent);
+  transition: rotate 0.5s var(--ease-out), scale 0.5s var(--ease-out);
+}
+.tile:hover .tile__drawing { rotate: -8deg; scale: 1.08; }
+.tile__drawing svg { width: 100%; height: 100%; overflow: visible; }
+.tile__drawing path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.tile.is-visible .tile__drawing path {
+  animation: draw-line 1.2s var(--ease-write) forwards;
+  animation-delay: calc(var(--i, 0) * 120ms + 0.5s);
+}
+.tile.is-visible .tile__drawing path:nth-child(2) { animation-delay: calc(var(--i, 0) * 120ms + 0.8s); }
+.tile.is-visible .tile__drawing path:nth-child(3) { animation-delay: calc(var(--i, 0) * 120ms + 1s); }
+.tile.is-visible .tile__drawing path:nth-child(4) { animation-delay: calc(var(--i, 0) * 120ms + 1.2s); }
+
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+
+.tile__title {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  --write-delay: calc(var(--i, 0) * 120ms + 0.3s);
+  --write-time: 1.5s;
+  --pen: 0.012em;
+}
+
+/* The invisible button that makes the whole tile clickable */
+.tile__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.tile__cover:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .tiles {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 1.5rem var(--edge);
+  }
+  .tile { min-height: 10.5rem; padding: 1.3rem 1.4rem 1.4rem; }
+  .tile__title { font-size: clamp(1.9rem, 9vw, 2.3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.is-visible .tile__drawing path { animation: none; stroke-dashoffset: 0; }
+}

@@ -1,0 +1,49 @@
+/* Design tokens: colours, fonts, timing. Change the look here first. */
+
+/* Latin handwriting font. Put shrey-handwriting.ttf in assets/fonts/.
+   Until it exists, Caveat is used instead. */
+@font-face {
+  font-family: "Shrey Hand";
+  src: url("../assets/fonts/shrey-handwriting.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --black: #050507;
+  --white: #fffaf2;
+  --muted: rgba(255, 250, 242, 0.6);
+  --faint: rgba(255, 250, 242, 0.1);
+  --warm: #ffb46b;
+  --heart: #ff7b8a;
+  --linkedin: #0a66c2;
+  --spotify: #1ed760;
+
+  /* One accent per block */
+  --accent-academic: #8fb3ff;
+  --accent-engineering: #ff8a5c;
+  --accent-ennui: #c9a4ff;
+  --accent-contact: #6fe3b5;
+
+  /* Movie categories */
+  --tag-wholesome: #ffd36b;
+  --tag-drama: #ff8080;
+  --tag-romance: #ff9ccf;
+  --tag-motivational: #7fe0a6;
+  --shade: 10, 14, 34; /* rgb of the dark overlay on photos */
+
+  --font-latin: "Shrey Hand", "Caveat", "Segoe Print", cursive;
+  /* Clean fonts for everything below the intro */
+  --font-display: "Instrument Serif", "Georgia", serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-gujarati: "Farsan", "Nirmala UI", "Shruti", sans-serif;
+  --font-hindi: "Kalam", "Nirmala UI", "Mangal", sans-serif;
+
+  --edge: 2.2rem; /* distance from screen edges */
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-write: cubic-bezier(0.45, 0.05, 0.35, 1);
+}
+
+@media (max-width: 640px) {
+  :root { --edge: 1.2rem; }
+}

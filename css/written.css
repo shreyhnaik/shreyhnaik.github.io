@@ -1,0 +1,45 @@
+/* Hand-written text (js/written.js).
+   Plays when an ancestor gets .is-active or .is-visible. Set these on a
+   parent to tune it:
+     --write-delay  wait before the pen starts   (default 0s)
+     --write-time   how long writing takes       (default 1.4s)
+     --pen          outline thickness            (default 0.02em) */
+
+.written {
+  display: block;
+  overflow: visible;
+}
+
+.written__text {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: var(--pen, 0.02em);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 14em;
+}
+
+/* The pen moves left to right ... */
+:is(.is-active, .is-visible) .written {
+  animation: written-pen var(--write-time, 1.4s) var(--ease-write) var(--write-delay, 0s) both;
+}
+/* ... tracing the outlines, then the ink fills in. */
+:is(.is-active, .is-visible) .written__text {
+  animation: written-ink var(--write-time, 1.4s) ease-in-out var(--write-delay, 0s) both;
+}
+
+@keyframes written-pen {
+  from { clip-path: inset(-25% 100% -25% -5%); }
+  to { clip-path: inset(-25% -5% -25% -5%); }
+}
+
+@keyframes written-ink {
+  0% { stroke-dashoffset: 14em; fill-opacity: 0; }
+  55% { fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.is-active, .is-visible) .written,
+  :is(.is-active, .is-visible) .written__text { animation: none; }
+}

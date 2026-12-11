@@ -1,0 +1,73 @@
+/* Reset, page basics, shared helpers, footer. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--black);
+  /* Scrolling settles on the intro or on the blocks, like two pages */
+  scroll-snap-type: y proximity;
+}
+
+main { scroll-snap-align: start; }
+
+body {
+  font-family: var(--font-latin);
+  color: var(--white);
+  background: var(--black);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Hidden on screen, still read by search engines and screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Font per writing system */
+.script-gu { font-family: var(--font-gujarati); }
+.script-hi { font-family: var(--font-hindi); }
+.script-en, .script-de { font-family: var(--font-latin); }
+
+/* Fade and rise in when scrolled into view (js/scroll.js adds .is-visible
+   and --i, the element's turn in line). */
+.reveal {
+  opacity: 0;
+  transform: translateY(2.4rem);
+  transition:
+    opacity 0.9s ease,
+    transform 1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  padding: 2rem var(--edge) 2.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; transition: opacity 0.4s ease; }
+}
