@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shrey</title>
+  <meta name="description" content="Shrey. Navsari, Mumbai, London, Karlsruhe.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Cpath d='M44 18c-6-5-22-4-22 6s22 8 22 18-18 12-25 5' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Link preview on WhatsApp, LinkedIn, Instagram.
+       If the GitHub username is not shreyhnaik, change it in both lines below. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shreyhnaik.github.io/">
+  <meta property="og:title" content="Shrey">
+  <meta property="og:description" content="Navsari, Mumbai, London, Karlsruhe.">
+  <meta property="og:image" content="https://shreyhnaik.github.io/assets/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Farsan&family=Kalam:wght@400;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="preload" as="image" imagesrcset="assets/photos/navsari-1000.webp 1000w, assets/photos/navsari-2000.webp 2000w" imagesizes="100vw">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/written.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/ticker.css">
+  <link rel="stylesheet" href="css/tiles.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/contact.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main>
+    <section class="intro" data-intro aria-label="Introduction">
+      <h1 class="sr-only">Shrey</h1>
+
+      <div class="intro__scene" aria-hidden="true">
+        <div class="intro__photos" data-intro-photos></div>
+        <div class="intro__shade"></div>
+      </div>
+
+      <div class="intro__content">
+        <p class="intro__places" data-intro-places aria-hidden="true"></p>
+        <div class="intro__words" data-intro-words aria-hidden="true"></div>
+        <div class="intro__bottom">
+          <p class="ticker ticker--make" data-ticker="make"></p>
+          <p class="ticker ticker--like" data-ticker="like"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tiles" data-tiles aria-label="About me"></section>
+
+    <footer class="site-footer reveal">
+      <p>© <span data-year></span> Shrey</p>
+    </footer>
+  </main>
+
+  <dialog class="panel" data-panel aria-labelledby="panel-title">
+    <div class="panel__sheet">
+      <header class="panel__head">
+        <h2 class="panel__title" id="panel-title" data-panel-title></h2>
+        <button type="button" class="panel__close" data-panel-close aria-label="Close"></button>
+      </header>
+      <div class="panel__body" data-panel-body></div>
+    </div>
+  </dialog>
+</body>
+</html>
