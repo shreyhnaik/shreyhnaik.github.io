@@ -1,9 +1,10 @@
-/* Contact block: logo buttons, then the email address (js/contact.js). */
+/* Contact block: logo buttons only (js/contact.js). */
 
 .contact {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
+  margin-top: auto;
 }
 
 .contact__icon {

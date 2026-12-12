@@ -16,14 +16,19 @@ function followPointer(el) {
 /**
  * A block below the intro: a drawing and a written title.
  * With `onOpen`, the whole tile is a button that opens its panel.
- * With `content`, that content sits right on the tile instead.
+ * With `content`, that content sits on the tile in place of the title,
+ * which only screen readers still get.
  */
 export function tile({ id, title, onOpen, content }) {
   const draw = drawings[DRAWING[id]] || drawings.book;
 
+  const heading = content
+    ? h("h2", { class: "sr-only" }, title)
+    : h("h2", { class: "tile__title" }, h("span", { class: "sr-only" }, title), written(title));
+
   const el = h("article", { class: `tile reveal${onOpen ? " tile--opens" : ""}`, "data-block": id },
     h("span", { class: "tile__drawing" }, draw()),
-    h("h2", { class: "tile__title" }, h("span", { class: "sr-only" }, title), written(title)),
+    heading,
     content || null,
     onOpen
       ? h("button", {

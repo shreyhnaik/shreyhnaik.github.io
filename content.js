@@ -45,7 +45,6 @@ export default {
   // The changing words in the bottom corners.
   // startAfter: extra seconds before the first change, so the two
   // corners take turns instead of changing at the same moment.
-  // { text: "...", heart: true } draws a small heart next to that word.
   tickers: {
     make: {
       label: "I make",
@@ -61,7 +60,7 @@ export default {
     },
   },
 
-  // Where people can reach me. Used by the Contact block and the Songs card.
+  // Where people can reach me. Used by the Contact block and the Sound card.
   // The email address itself is not shown, only its icon.
   links: {
     linkedin: "https://www.linkedin.com/in/shreyhnaik/",
@@ -80,8 +79,9 @@ export default {
   //   points   list of sentences, shown as bullet points (optional)
   //   A timeline can also have sections, each with a title and its own
   //   steps, or with skills: [{ label, items: [...] }].
-  // kind "ennui": opens the Movies and Songs cards.
-  // kind "contact": shows the contact logos right on the block.
+  // kind "ennui": opens the Screen and Sound cards.
+  // kind "contact": shows the contact logos right on the block,
+  //   without its title.
   blocks: [
     {
       id: "academic",
@@ -189,7 +189,7 @@ export default {
       kind: "ennui",
       title: "Ennui Antidote",
       movies: {
-        title: "Movies",
+        title: "Screen",
         // Shown in this order. category: wholesome, drama, romance or motivational.
         list: [
           { name: "Zindagi Na Milegi Dobara", category: "wholesome" },
@@ -204,7 +204,7 @@ export default {
         ],
       },
       songs: {
-        title: "Songs",
+        title: "Sound",
         text: "what I have on repeat",
         button: "open my spotify",
       },

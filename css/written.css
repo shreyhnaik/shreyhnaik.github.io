@@ -38,8 +38,3 @@
   55% { fill-opacity: 0; }
   100% { stroke-dashoffset: 0; fill-opacity: 1; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  :is(.is-active, .is-visible) .written,
-  :is(.is-active, .is-visible) .written__text { animation: none; }
-}

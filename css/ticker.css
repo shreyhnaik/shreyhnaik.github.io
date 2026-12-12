@@ -1,62 +1,73 @@
 /* "I make ___" / "I like ___": fixed label, changing word.
-   js/ticker.js marks the current word .is-active (which writes it in, see
-   written.css) and sets the slot's width to that word. */
+   js/ticker.js marks the current word .is-active and the previous one
+   .is-leaving, and sets the slot's width to the current word. The letters
+   roll like a drum: old ones up and away, new ones in from below, glowing
+   warm before they settle to white. */
 
 .ticker {
   display: flex;
   align-items: center;
-  gap: 0.4em;
+  gap: 0.1em;
   font-size: clamp(1.8rem, 2.8vw, 2.5rem);
   white-space: nowrap;
 }
 
 .ticker__label { color: var(--muted); }
 
+/* The padding leaves room for tall and hanging letters; the mask fades
+   letters out at the edges of the drum. */
 .ticker__slot {
+  --fade: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
   display: inline-grid;
-  align-items: center;
+  box-sizing: content-box;
+  margin-block: -0.3em;
+  padding: 0.3em;
   overflow: hidden;
-  transition: width 0.6s var(--ease-write);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+  transition: width 0.5s var(--ease-write);
 }
 
 .ticker__word {
   grid-area: 1 / 1;
-  display: flex;
-  align-items: center;
-  gap: 0.15em;
   width: max-content;
   font-weight: 700;
   color: var(--white);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  --write-time: 1s;
-  --pen: 0.03em;
+  visibility: hidden;
 }
-.ticker__word.is-active { opacity: 1; transition: none; }
+.ticker__word:is(.is-active, .is-leaving) { visibility: visible; }
 
-/* The little heart, drawn by hand after its word */
-.ticker__heart {
-  width: 0.85em;
-  height: 0.85em;
-}
-.ticker__heart path {
-  fill: transparent;
-  stroke: var(--heart);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.is-active > .ticker__heart path {
-  animation: ticker-heart 1.1s ease 0.9s forwards;
-}
-@keyframes ticker-heart {
-  70% { stroke-dashoffset: 0; fill: transparent; }
-  100% { stroke-dashoffset: 0; fill: var(--heart); }
+.ticker__letters { display: flex; }
+.ticker__letter {
+  white-space: pre;
+  transform-origin: 50% 50% -0.5em;
 }
 
+.is-leaving .ticker__letter {
+  animation: letter-out 0.36s ease-in calc(var(--n) * 22ms) both;
+}
+.is-active .ticker__letter {
+  animation: letter-in 0.75s cubic-bezier(0.2, 1.35, 0.4, 1) calc(var(--n) * 45ms + 0.2s) both;
+}
+
+@keyframes letter-in {
+  from { opacity: 0; color: var(--warm); transform: perspective(5em) translateY(95%) rotateX(-85deg); }
+  35% { opacity: 1; color: var(--warm); }
+  to { opacity: 1; color: var(--white); transform: perspective(5em); }
+}
+@keyframes letter-out {
+  from { opacity: 1; transform: perspective(5em); }
+  to { opacity: 0; transform: perspective(5em) translateY(-95%) rotateX(85deg); }
+}
+
+/* For people who turn off animations: same letter by letter, without rolling */
 @media (prefers-reduced-motion: reduce) {
   .ticker__slot { transition: none; }
-  .is-active > .ticker__heart path { animation: none; stroke-dashoffset: 0; fill: var(--heart); }
+  .is-active .ticker__letter { animation-name: letter-in-still; animation-timing-function: ease; }
+  .is-leaving .ticker__letter { animation-name: letter-out-still; }
 }
+@keyframes letter-in-still {
+  from { opacity: 0; color: var(--warm); }
+  40% { color: var(--warm); }
+}
+@keyframes letter-out-still { to { opacity: 0; } }

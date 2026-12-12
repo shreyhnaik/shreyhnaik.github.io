@@ -1,11 +1,15 @@
 import { h, restartClass } from "./dom.js";
 import { startLoop } from "./loop.js";
 import { written } from "./written.js";
+import { handwriting } from "./handwriting.js";
 
 const PHOTO_DIR = "assets/photos/";
 const PHOTO_WIDTHS = [1000, 2000];
 const HANDWRITING_DIR = "assets/handwriting/";
 const ACTIVE = "is-active";
+
+// Seconds before the pen starts on the small line and on the name
+const PEN_DELAY = { small: 0.5, big: 1.3 };
 
 /** Background photo; phones get the smaller file. */
 function photo(slide, index) {
@@ -22,42 +26,27 @@ function photo(slide, index) {
 }
 
 /**
- * My handwriting as an SVG, placed inline so each pen stroke can be
- * revealed in turn (css: .intro__hand path). Width follows the size it
- * was written at, so every piece keeps its natural proportions.
+ * One line of the name: my handwriting if given, else written text.
+ * Returns { el, write }; write() plays the handwriting from the start.
  */
-function inlineHandwriting(holder, file) {
-  fetch(HANDWRITING_DIR + file)
-    .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
-    .then((text) => {
-      const svg = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
-      svg.removeAttribute("width");
-      svg.removeAttribute("height");
-      svg.setAttribute("aria-hidden", "true");
-      holder.style.setProperty("--w", svg.viewBox.baseVal.width);
-      holder.append(svg);
-    })
-    .catch(() => holder.classList.add("is-missing"));
-}
-
-/** One line of the name: my handwriting if given, else written text. */
 function nameLine(part, text, image, code) {
-  if (!image) {
-    return h("span", { class: `intro__${part} script-${code}`, lang: code }, written(text, code));
-  }
+  const name = `intro__${part}`;
   if (image.endsWith(".svg")) {
-    const holder = h("span", { class: `intro__${part} intro__hand hand-${code}` });
-    inlineHandwriting(holder, image);
-    return holder;
+    return handwriting(image, `${name} intro__hand hand-${code}`, PEN_DELAY[part]);
   }
-  return h("img", { class: `intro__${part} intro__hand intro__hand--image`, src: HANDWRITING_DIR + image, alt: "" });
+  const el = image
+    ? h("img", { class: `${name} intro__hand intro__hand--image`, src: HANDWRITING_DIR + image, alt: "" })
+    : h("span", { class: `${name} script-${code}`, lang: code }, written(text, code));
+  return { el, write() {} }; // css plays these
 }
 
 function nameGroup(slide) {
-  return h("div", { class: "intro__group" },
-    nameLine("small", slide.small, slide.smallImage, slide.code),
-    nameLine("big", slide.big, slide.bigImage, slide.code),
-  );
+  const small = nameLine("small", slide.small, slide.smallImage, slide.code);
+  const big = nameLine("big", slide.big, slide.bigImage, slide.code);
+  return {
+    el: h("div", { class: "intro__group" }, small.el, big.el),
+    write() { small.write(); big.write(); },
+  };
 }
 
 const placeLabel = (slide) => h("span", { class: "intro__place" }, written(slide.place));
@@ -65,9 +54,10 @@ const placeLabel = (slide) => h("span", { class: "intro__place" }, written(slide
 /** The four-language intro: one photo, name and place at a time, looping. */
 export function mountIntro(root, { slides, secondsPerSlide }) {
   const part = (name) => root.querySelector(`[data-intro-${name}]`);
+  const names = slides.map(nameGroup);
   const layers = [
     slides.map(photo),
-    slides.map(nameGroup),
+    names.map((name) => name.el),
     slides.map(placeLabel),
   ];
 
@@ -81,6 +71,7 @@ export function mountIntro(root, { slides, secondsPerSlide }) {
   function show(index) {
     current = index;
     for (const layer of layers) restartClass(layer, ACTIVE, index);
+    names[index].write();
   }
 
   show(0);

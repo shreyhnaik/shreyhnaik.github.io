@@ -33,7 +33,7 @@ function songs({ title, text, button }, spotifyUrl) {
   );
 }
 
-/** Ennui Antidote: the Movies and Songs cards side by side. */
+/** Ennui Antidote: the Screen and Sound cards side by side. */
 export function ennui(block, links) {
   return h("div", { class: "ennui" },
     movies(block.movies),

@@ -78,7 +78,7 @@
   filter: drop-shadow(0 3px 16px rgba(var(--shade), 0.55));
 }
 
-/* Place, top left */
+/* Place, top left. Kept faint so the name stands out. */
 .intro__places {
   position: absolute;
   top: 1.2rem;
@@ -104,7 +104,7 @@
   border-radius: 2px;
   background: var(--warm);
 }
-.intro__place.is-active { opacity: 1; transition: none; }
+.intro__place.is-active { opacity: 0.5; transition: none; }
 
 /* Name, centre. Groups stack in one grid cell. */
 .intro__words {
@@ -149,8 +149,7 @@
 .intro__small.script-hi { font-size: clamp(2rem, 4.4vw, 3.3rem); }
 
 /* My handwriting (js/intro.js). --w is the width it was written at;
-   --k turns that into screen size. Each stroke is uncovered in turn,
-   left to right, using the start (--d) and length (--t) in the file. */
+   --k turns that into screen size. js/handwriting.js writes the strokes. */
 .intro__group:has(.intro__hand) { align-items: center; }
 
 .intro__hand {
@@ -180,19 +179,10 @@
 .intro__big.intro__hand {
   --k: min(clamp(4.2px, 1.15vw, 6.2px), 0.68vh);
   --ink: 0.45;
-  --write-delay: 1.3s;
 }
 /* શ્રેય and श्रेय were written smaller than Shrey */
 .intro__big.hand-gu,
 .intro__big.hand-hi { --boost: 1.25; }
-
-.is-active > .intro__hand path {
-  animation: ink-stroke var(--t) linear calc(var(--write-delay) + var(--d)) both;
-}
-@keyframes ink-stroke {
-  from { clip-path: inset(-20% 100% -20% -20%); }
-  to { clip-path: inset(-20% -20% -20% -20%); }
-}
 
 /* A plain image instead of an svg: uncovered left to right in one go */
 .intro__hand--image { width: auto; filter: brightness(0) invert(1) drop-shadow(0 3px 18px rgba(8, 10, 30, 0.5)); }
@@ -228,14 +218,13 @@
   }
 }
 
-/* ---------- For people who turn off animations ---------- */
+/* ---------- For people who turn off animations ----------
+   Nothing zooms or drifts. The writing stays: it appears in place. */
 
 @media (prefers-reduced-motion: reduce) {
   .intro__scene,
   .intro__content { transform: none; }
   .intro__photo,
   .intro__photo.is-active { transform: none; transition: opacity 1.2s ease; }
-  .is-active > .intro__hand--image,
-  .is-active > .intro__hand path { animation: none; }
 }
 
